@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+##
+## EPITECH PROJECT, 2022
+## 307multigrains [WSL: Ubuntu-22.04]
+## File description:
+## 307multigrains
+##
+
+import sys
+import argparse
+from src.error_handling import *
+from src.runner import *
+
+def main(argv):
+    try:
+        #args_handling(argv)
+        rn = Runner(argv)
+        rn.runner()
+    except IOError:
+        print("ERROR: IOError", file=sys.stderr)
+        exit(84)
+    except TypeError:
+        print("ERROR: Invalid type or number of arguments.", file=sys.stderr)
+        exit(84)
+    return 0
+
+
+def test_1(argv):
+    print('-' * 15 + " TESTING WITH FIRST SUBJECT EXAMPLE " + '-' * 15)
+    rn = Runner(argv)
+    rn.len_args = 10
+    rn.list_args = ['10', '100', '10', '0', '200', '200', '200', '200', '200']
+    rn.ressources = ['10', '100', '10', '0']
+    rn.unit_prices = ['200', '200', '200', '200', '200']
+    rn.unit_number =  rn.get_unit_number()
+    rn.display_ressources()
+    rn.display_unit()
+    rn.display_total()
+
+
+def test_2(argv):
+    print('-' * 15 + " TESTING WITH SECOND SUBJECT EXAMPLE " + '-' * 15)
+    rn = Runner(argv)
+    rn.len_args = 10
+    rn.list_args = ['45', '41', '21', '63', '198', '259', '257', '231', '312']
+    rn.ressources = ['45', '41', '21', '63']
+    rn.unit_prices = ['198', '259', '257', '231', '312']
+    rn.unit_number =  rn.get_unit_number()
+    rn.display_ressources()
+    rn.display_unit()
+    rn.display_total()
+
+
+if ( __name__ == '__main__'):
+    if "--test_1" in sys.argv:
+        test_1(sys.argv)
+    elif "--test_2" in sys.argv:
+        test_2(sys.argv)
+    else:
+        # Automation parsing (just search how to return 84 in error case using argparse)
+        #parser = argparse.ArgumentParser()
+        #parser.add_argument("n1", help="number of tons of fertilizer F1", type=int)
+        #parser.add_argument("n2", help="number of tons of fertilizer F2", type=int)
+        #parser.add_argument("n3", help="number of tons of fertilizer F3", type=int)
+        #parser.add_argument("n4", help="number of tons of fertilizer F4", type=int)
+        #parser.add_argument("po", help="price of one unit of oat", type=int)
+        #parser.add_argument("pw", help="price of one unit of wheat", type=int)
+        #parser.add_argument("pc", help="price of one unit of corn", type=int)
+        #parser.add_argument("pb", help="price of one unit of barley", type=int)
+        #parser.add_argument("ps", help="price of one unit of soy", type=int)
+        #try:
+        #    args = parser.parse_args()
+        #except argparse.ArgumentError:
+        #    print('Args ERROR')
+        #    exit(84)
+        #except argparse.ArgumentTypeError:
+        #    print('Args ERROR')
+        #    exit(84)
+        main(sys.argv)
