@@ -40,10 +40,23 @@ class Runner:
         return self.unit_number # Return for tests functions (file: 307multigrains lines: 34 and 48)
 
 
-    # def display_unit(self):
+    def display_unit(self):
+        self.get_unit_number()
+        self.unit_prices = self.list_args[-5:]
+        for i in range(5):
+            if self.unit_number[i] == 0:
+                print(self.list_fertilizers[i] + ": " + str(self.unit_number[i]) + " units at $" + str(self.unit_prices[i]) + "/unit")
+            else:
+                print(self.list_fertilizers[i] + ": " + str(f'{self.unit_number[i]:.2f}') + " units at $" + str(self.unit_prices[i]) + "/unit")
+        print("")
 
 
-    # def display_total(self):
+    def display_total(self):
+        production_total = 0
+        for i in range(5):
+            tmp = float(self.unit_number[i]) * float(self.unit_prices[i])
+            production_total += tmp
+        print("Total production value: $" + f'{production_total:.2f}')
 
 
     def runner(self):
