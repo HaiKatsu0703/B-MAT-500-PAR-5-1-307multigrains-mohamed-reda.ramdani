@@ -13,7 +13,7 @@ from src.runner import *
 
 def main(argv):
     try:
-        #args_handling(argv)
+        args_handling(argv)
         rn = Runner(argv)
         rn.runner()
     except IOError:
