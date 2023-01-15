@@ -27,6 +27,12 @@ class Runner:
         for i in range(1, self.len_args):
             self.list_args.append(self.args[i])
         # print("self.list_args =", self.list_args)
+    def put_to_list(self, *args):
+        lst = []
+        for i in range (len(args)):
+            lst.append((args[i]))
+        return lst
+        
 
     def display_ressources(self):
         self.ressources = self.list_args[:4]
@@ -37,17 +43,70 @@ class Runner:
                 break
             print(str(self.ressources[i]) + " F" + str(i + 1) + ", ", end="")
         print("")
+        
+    def find_matrix_coordonates(self, matrix):
+        posx = -1
+        posy = -1
+        prices = []
+
+        for i in range(0, 5):
+            prices.append(matrix[4][i])
+        minimum = min(prices)
+
+        maximum = 7777777777777777
+        
+        if minimum >= 0:
+            return -1, -1
+        else:
+            posx = prices.index(minimum)
+        for i in range(0, 4):
+            if matrix[i][9]:
+                if matrix[i][posx] > 0 and maximum > matrix[i][9] / matrix[i][posx] > 0:
+                    posy = i
+                    maximum = matrix[i][9] / matrix[i][posx]
+            elif maximum > matrix[i][posx] > 0:
+                posy = i
+                maximum = matrix[i][9] / matrix[i][posx]
+        return posx, posy
+    
+    def update_matrix_with_units(self, matrix, posX, posY):
+        new_matrix_y = []
+        for i in range (len(matrix[posY])):
+            new_matrix_y.append(matrix[posY][i] / matrix[posY][posX])
+        matrix[posY] = new_matrix_y
+        for i in range(0, 5):
+            tmp = matrix[i][posX]
+            if i == posY:
+                continue
+            for j in range(0, 10):
+                matrix[i][j] -= tmp * matrix[posY][j]
 
     def get_unit_number(self):
-        # LAST PART TO DO (fill the list self.unit_number with good values)
-        ## TO DO HERE ##
-        # self.unit_number = [0, 10, 0, 0, 0]
-        self.unit_number = [0, 20, 8.50, 1.00, 18.25]
+        matrix = []
+        matrix.append(self.put_to_list(1.0, 0.0, 1.0, 0.0, 2.0, 1.0, 0.0, 0.0, 0.0, float(self.list_args[0])))
+        matrix.append(self.put_to_list(1.0, 2.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, float(self.list_args[1])))
+        matrix.append(self.put_to_list(2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, float(self.list_args[2])))
+        matrix.append(self.put_to_list(0.0, 0.0, 3.0, 1.0, 2.0, 0.0, 0.0, 0.0, 1.0, float(self.list_args[3])))
+        matrix.append(self.put_to_list(-float(self.list_args[4]), -float(self.list_args[5]), -float(self.list_args[6]), -float(self.list_args[7]), -float(self.list_args[8]), 0.0, 0.0, 0.0, 0.0, 0.0))
+        
+        units = self.put_to_list(-1,-1,-1,-1)
+        while 1:
+            posX, posY = self.find_matrix_coordonates(matrix)
+            if posX == -1 or posY == -1:
+                break
+            self.update_matrix_with_units(matrix, posX, posY)
+            units[posY] = posX
+        nb_units = [0, 0, 0, 0, 0]
+        for i in range(0, 4):
+            if units[i] != -1 and matrix[i][-1] != 0:
+                nb_units[units[i]] = "{:.2f}".format(matrix[i][-1])
+        self.unit_number = nb_units  
         return (
             self.unit_number
-        )  # Return for tests functions (file: 307multigrains lines: 34 and 48)
+        )
 
     def display_unit(self):
+        print()
         self.get_unit_number()
         self.unit_prices = self.list_args[-5:]
         for i in range(5):
@@ -64,7 +123,7 @@ class Runner:
                 print(
                     self.list_fertilizers[i]
                     + ": "
-                    + str(f"{self.unit_number[i]:.2f}")
+                    + str(self.unit_number[i])
                     + " units at $"
                     + str(self.unit_prices[i])
                     + "/unit"
@@ -83,7 +142,6 @@ class Runner:
         self.display_ressources()
         self.display_unit()
         self.display_total()
-
 
 # Memo :
 #           F1  F2  F3  F4
