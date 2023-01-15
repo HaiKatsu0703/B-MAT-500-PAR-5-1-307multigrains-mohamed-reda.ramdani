@@ -43,30 +43,32 @@ class Runner:
                 break
             print(str(self.ressources[i]) + " F" + str(i + 1) + ", ", end="")
         print("")
+    
+    def update_coordonates(self, matrix, posx, posy, maximum, curr_pos):
+        if matrix[curr_pos][len(matrix[curr_pos]) - 1]:
+            if matrix[curr_pos][posx] > 0 and maximum > matrix[curr_pos][len(matrix[curr_pos]) - 1] / matrix[curr_pos][posx] > 0:
+                posy = curr_pos
+                maximum = matrix[curr_pos][len(matrix[curr_pos]) - 1] / matrix[curr_pos][posx]
+        elif maximum > matrix[curr_pos][posx] > 0:
+            posy = curr_pos
+            maximum = matrix[curr_pos][len(matrix[curr_pos]) - 1] / matrix[curr_pos][posx]
+        return posx, posy, maximum
         
     def find_matrix_coordonates(self, matrix):
-        posx = -1
-        posy = -1
+        maximum = 7777777777777777
+        posx = -10000
+        posy = -10000
         prices = []
 
         for i in range(0, 5):
             prices.append(matrix[4][i])
         minimum = min(prices)
-
-        maximum = 7777777777777777
-        
         if minimum >= 0:
             return -1, -1
         else:
             posx = prices.index(minimum)
         for i in range(0, 4):
-            if matrix[i][9]:
-                if matrix[i][posx] > 0 and maximum > matrix[i][9] / matrix[i][posx] > 0:
-                    posy = i
-                    maximum = matrix[i][9] / matrix[i][posx]
-            elif maximum > matrix[i][posx] > 0:
-                posy = i
-                maximum = matrix[i][9] / matrix[i][posx]
+           posx, posy, maximum = self.update_coordonates(matrix, posx, posy, maximum, i)
         return posx, posy
     
     def update_matrix_with_units(self, matrix, posX, posY):
