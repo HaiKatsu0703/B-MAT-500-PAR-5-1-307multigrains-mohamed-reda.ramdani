@@ -108,7 +108,7 @@ class Runner:
         )
 
     def display_unit(self):
-        print()
+        #print()
         self.get_unit_number()
         self.unit_prices = self.list_args[-5:]
         for i in range(5):
